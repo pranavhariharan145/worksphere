@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { UserRole } from '@/lib/auth';
+import { UserRole } from '@/lib/roles';
 
 export async function POST(req: Request) {
   const { role } = (await req.json()) as { role: UserRole };

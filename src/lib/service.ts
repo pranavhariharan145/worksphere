@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SessionUser } from './auth';
+import { SessionUser } from './roles';
 
 export const inviteSchema = z.object({
   email: z.string().email('Enter a valid email address'),

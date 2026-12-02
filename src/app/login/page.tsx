@@ -1,6 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
-import { ROLE_HOME, UserRole } from '@/lib/auth';
+import { ROLE_HOME, UserRole } from '@/lib/roles';
 
 const ROLES: UserRole[] = ['platform_admin', 'org_owner', 'project_manager', 'member', 'auditor'];
 

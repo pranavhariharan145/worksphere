@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { NAV_ITEMS, UserRole } from '@/lib/auth';
+import { NAV_ITEMS, UserRole } from '@/lib/roles';
 
 export function Sidebar({ role, name }: { role: UserRole; name: string }) {
   const pathname = usePathname();

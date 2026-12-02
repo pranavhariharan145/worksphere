@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { InviteForm } from '@/components/InviteForm';
 import { createInvitation } from '@/lib/service';
-import { canAccess } from '@/lib/auth';
+import { canAccess } from '@/lib/roles';
 
 describe('WorkSphere Assessment 01', () => {
   beforeEach(() => vi.restoreAllMocks());
