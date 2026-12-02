@@ -1,14 +1,6 @@
-// Creating Roles as mentioned
-export type UserRole = | 'platform_admin' | 'org_owner'  | 'project_manager' | 'member' | 'auditor';
+export type UserRole = 'platform_admin' | 'org_owner' | 'project_manager' | 'member' | 'auditor';
 
-export interface NavItem {
-  label: string;
-  href: string;
-  roles: UserRole[];
-}
-
-// Default Landing Pages
-export const ROLE_HOME_ROUTES: Record<UserRole, string> = {
+export const ROLE_HOME: Record<UserRole, string> = {
   platform_admin: '/admin',
   org_owner: '/org',
   project_manager: '/projects',
@@ -16,13 +8,12 @@ export const ROLE_HOME_ROUTES: Record<UserRole, string> = {
   auditor: '/audit',
 };
 
-// landing based on Roles
-export const NAV_ITEMS: NavItem[] = [
-  { label: 'Platform Overview', href: '/admin', roles: ['platform_admin'] },
-  { label: 'Organizations & Teams', href: '/org', roles: ['platform_admin', 'org_owner'] },
-  { label: 'User Invitations', href: '/org/invitations', roles: ['platform_admin', 'org_owner'] },
-  { label: 'Projects & Tasks', href: '/projects', roles: ['org_owner', 'project_manager', 'member'] },
-  { label: 'Audit Logs & Timeline', href: '/audit', roles: ['platform_admin', 'auditor'] },
+export const NAV_ITEMS = [
+  { label: 'Platform Admin', href: '/admin', roles: ['platform_admin'] as UserRole[] },
+  { label: 'Organizations & Teams', href: '/org', roles: ['platform_admin', 'org_owner'] as UserRole[] },
+  { label: 'User Invitations', href: '/org/invitations', roles: ['platform_admin', 'org_owner'] as UserRole[] },
+  { label: 'Projects & Tasks', href: '/projects', roles: ['org_owner', 'project_manager', 'member'] as UserRole[] },
+  { label: 'Audit Logs', href: '/audit', roles: ['platform_admin', 'auditor'] as UserRole[] },
 ];
 
 export function canAccessRoute(role: UserRole, allowedRoles: UserRole[]): boolean {
