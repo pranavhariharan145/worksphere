@@ -1,4 +1,5 @@
 import { repo } from "../repositories/pg.repository.js";
+import { authService } from "../services/auth.service.js";
 
 const send = (fn, code = 200) => async (req, res, next) => {
   try {
@@ -9,8 +10,21 @@ const send = (fn, code = 200) => async (req, res, next) => {
 };
 
 export const ctrl = {
+  register: send((r) => authService.register(r.body), 201),
+  login: send((r) => authService.login(r.body), 200),
+  refresh: send((r) => authService.refresh(r.body.refreshToken), 200),
+  logout: async (req, res, next) => {
+    try {
+      await authService.logout(req.body.refreshToken);
+      res.status(200).json({ data: { loggedOut: true } });
+    } catch (err) {
+      next(err);
+    }
+  },
+  me: (req, res) => res.json({ data: req.user }),
+
   createOrg: send((r) => repo.createOrg(r.user, r.body), 201),
-  listOrgs: send(() => repo.listOrgs()),
+  listOrgs: send((r) => repo.listUserOrgs(r.user)),
   createMembership: send((r) => repo.createMembership(r.params.orgId, r.user, r.body), 201),
   listMemberships: send((r) => repo.listMemberships(r.params.orgId)),
   createProject: send((r) => repo.createProject(r.params.orgId, r.user, r.body), 201),
